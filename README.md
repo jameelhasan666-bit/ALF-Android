@@ -1,16 +1,16 @@
-
 name: Build ALF APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -18,11 +18,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
 
       - name: Accept SDK licenses
         run: yes | sdkmanager --licenses
@@ -43,4 +38,3 @@ jobs:
         with:
           name: ALF-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
