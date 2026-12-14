@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
 
       - name: Extract Android project ZIP
-        run: |bh
+        run: |
           mkdir -p project
           unzip -o ALF_Android_Project_for_APK.zip -d project
 
@@ -49,8 +49,7 @@ jobs:
           for p in Path(".").rglob("*.gradle"):
               s = p.read_text()
               p.write_text(s.replace("\\n", "\n"))
-          PY  from pathlib import Path; p=Path("setting'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n' > gradle.properties
-          gradle assembleDebug
+          PY  
            APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           test -n "$APK"
           echo "APK_PATH=$PROJECT_DIR/$APK" >> "$GITHUB_ENV"
