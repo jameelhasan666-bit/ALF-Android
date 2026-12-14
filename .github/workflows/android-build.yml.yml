@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
 
       - name: Extract Android project ZIP
-        run: |
+        run: |bh
           mkdir -p project
           unzip -o ALF_Android_Project_for_APK.zip -d project
 
@@ -44,8 +44,12 @@ jobs:
             exit 1
           fi
           cd "$PROJECT_DIR"
-                    python3 -c 'from pathlib import Path; p=Path("settings.gradle"); p.write_text(p.read_text().replace("\\n", "\n"))'
-          printf 'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n' > gradle.properties
+                            python3 - <<'PY'
+          from pathlib import Path
+          for p in Path(".").rglob("*.gradle"):
+              s = p.read_text()
+              p.write_text(s.replace("\\n", "\n"))
+          PY  from pathlib import Path; p=Path("setting'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n' > gradle.properties
           gradle assembleDebug
            APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           test -n "$APK"
