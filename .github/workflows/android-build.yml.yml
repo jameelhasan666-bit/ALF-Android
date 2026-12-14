@@ -44,6 +44,7 @@ jobs:
           fi
           find "$PROJECT_DIR" -type f \( -name '*.gradle' -o -name 'gradle.properties' \) -exec sed -i 's/\r$//' {} +
           cd "$PROJECT_DIR"
+          sed -i 's/\\n/\n/g' gradle.properties
           gradle assembleDebug
           APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           test -n "$APK"
