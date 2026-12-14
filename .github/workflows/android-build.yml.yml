@@ -1,4 +1,3 @@
-
 name: Build ALF APK
 
 on:
@@ -43,14 +42,10 @@ jobs:
             echo "settings.gradle not found in ZIP"
             exit 1
           fi
+          find "$PROJECT_DIR" -type f \( -name '*.gradle' -o -name 'gradle.properties' \) -exec sed -i 's/\r$//' {} +
           cd "$PROJECT_DIR"
-                            python3 - <<'PY'
-          from pathlib import Path
-          for p in Path(".").rglob("*.gradle"):
-              s = p.read_text()
-              p.write_text(s.replace("\\n", "\n"))
-          PY  
-           APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
+          gradle assembleDebug
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           test -n "$APK"
           echo "APK_PATH=$PROJECT_DIR/$APK" >> "$GITHUB_ENV"
 
