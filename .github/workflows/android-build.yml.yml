@@ -45,8 +45,8 @@ jobs:
           fi
           cd "$PROJECT_DIR"
           printf 'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\n' > gradle.properties
-gradle assembleDebug
-          APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
+          gradle assembleDebug
+           APK=$(find app/build/outputs/apk/debug -name '*.apk' -type f | head -n 1)
           test -n "$APK"
           echo "APK_PATH=$PROJECT_DIR/$APK" >> "$GITHUB_ENV"
 
